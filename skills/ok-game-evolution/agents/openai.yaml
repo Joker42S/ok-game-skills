@@ -1,0 +1,13 @@
+interface:
+  display_name: 游戏日常记忆与迭代
+  short_description: 按设备、游戏和用户分开保存经验，验证后更新专属技能，保留历史版本
+  default_prompt: 用 $ok-game-evolution 配合 $ok-game-daily 执行我的游戏日常，记住经验证的变化。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

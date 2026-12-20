@@ -1,0 +1,11 @@
+schema: "1.0"
+revision: "0.1.0"
+status: draft
+game: null
+game_version: null
+routine: daily
+goal: "示例：签到后查看任务进度，独立查看邮箱。按用户实际要求替换。"
+steps:
+  - {id: S01, card: segments/S01.md, needs: [], limit: 1}
+  - {id: S02, card: segments/S02.md, needs: [S01], limit: 1}
+  - {id: S03, card: segments/S03.md, needs: [], limit: 1}

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+case "$(git symbolic-ref --quiet --short HEAD || :)" in
+local/*)
+  if ! git diff --cached --quiet -- . ':(exclude)local/**'; then
+    echo "本地分支仅提交 local/。通用修改请在 main 单独开发。" >&2
+    exit 1
+  fi;;
+*)
+  if ! git diff --cached --quiet -- local/; then
+    echo "专属资料只提交到 local/* 分支。" >&2
+    exit 1
+  fi;;
+esac

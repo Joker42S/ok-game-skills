@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+while read -r src oid dest old; do
+  if [ "$src" != refs/heads/main ] || [ "$dest" != refs/heads/main ]; then
+    echo "该仓库只允许向远端推送 main 到 main。" >&2
+    exit 1
+  fi
+  hit=$(git rev-list --full-history -1 "$oid" -- local/) || exit 1
+  [ -z "$hit" ] || exit 1
+done

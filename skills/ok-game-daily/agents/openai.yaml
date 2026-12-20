@@ -1,0 +1,13 @@
+interface:
+  display_name: 游戏日常助手
+  short_description: 用自然语言安排 ok-script 游戏日常，核验结果并审批新活动与界面变化
+  default_prompt: 使用 $ok-game-daily 按我的日常流程执行，汇报结果，遇到新活动先请我审批。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Reject incoming main history that touched local/, including fast-forwards.
+[ "$1" = prepared ] || exit 0
+while read -r old new ref; do
+  [ "$ref" = refs/heads/main ] || continue
+  case "$new" in *[!0]*) ;; *) echo "保留 main 分支" >&2; exit 1;; esac
+  set -- "$new"
+  case "$old" in *[!0]*) set -- "$new" "^$old";; esac
+  hit=$(git rev-list --full-history -1 "$@" -- local/) || exit 1
+  if [ -n "$hit" ]; then
+    echo "拒绝更新 main：新增历史包含 local/。只允许 main → local/*。" >&2
+    exit 1
+  fi
+done

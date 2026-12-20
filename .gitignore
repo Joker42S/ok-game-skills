@@ -1,0 +1,12 @@
+.env*
+*.key
+*.pem
+*.log
+__pycache__/
+.venv/
+**/runs/
+**/captures/
+**/secrets/
+**/logs/
+local/**/private/*
+!local/**/private/example.yaml
