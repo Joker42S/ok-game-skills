@@ -1,0 +1,17 @@
+status: draft
+revision: "0.2.0"
+instance: example
+device: null
+account_alias: null
+server: null
+character: null
+timezone: null
+reset_at: null
+ok_script_connection_alias: null
+window_hint: null
+controls: []
+allowed_steps: []
+budgets: {}
+forbidden: [付费, 兑换, 购买体力, 删除道具]
+schedule_owner: null
+report_to: 当前会话

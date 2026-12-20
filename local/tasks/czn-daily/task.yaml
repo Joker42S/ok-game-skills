@@ -1,0 +1,14 @@
+schema: "1.0"
+revision: "0.2.0"
+status: draft
+game: 卡厄思梦境
+game_version: null
+routine: daily
+goal: 方舟城市日常、虚无训练，分别汇报日常与阿基亚农补给领取结果
+steps:
+  - {id: S01, card: segments/S01.md, needs: [], limit: 1}
+  - {id: S02, card: segments/S02.md, needs: [], limit: 8}
+  - {id: S03, card: segments/S03.md, needs: [], limit: 5}
+  - {id: S04, card: segments/S04.md, needs: [], limit: 20}
+  - {id: S05, card: segments/S05.md, needs: [], limit: 1}
+  - {id: S06, card: segments/S06.md, needs: [], limit: 4}
