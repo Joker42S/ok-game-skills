@@ -1,13 +1,19 @@
 # ok-game-skills
 
-用自然语言配置多个游戏日常，将流程拆成可独立执行和核验的任务段。
+给 AI Agent 用的一套游戏日常自动化技能和任务模板。如果你已经在本机用 ok-script 跑游戏日常，可以用自然语言告诉 Agent 哪些步骤可以代做、资源最多花多少、什么时候要问你。Agent 把这些要求保存成任务包，每轮按步骤执行，检查游戏画面，再报告哪些做完了、哪些需要你处理。
 
-- [工作流](skills/ok-game-workflow/SKILL.md)涵盖任务初始化、运行和维护。
-- [日常操作](skills/ok-game-daily/SKILL.md)提供 ok-script 操作、审批和结果核验规则。
-- [运行复盘](skills/ok-game-evolution/SKILL.md)帮助提炼可复用的经验。
+> 帮我配置主号日常。先签到，再看任务进度，最后检查邮箱。只领免费签到，不花钻石。遇到新活动先问我。
 
-## 开始使用
+## 怎么开始
 
-从[任务模板](skills/ok-game-workflow/assets/task/)创建 `local/tasks/<任务别名>/`。每个游戏流程使用独立任务包，同一流程可配置多个角色实例。运行时提供任务包的 `RUN.md` 路径和实例名。
+1. 准备能读取本仓库的 Agent，以及本机已配置的游戏客户端和 ok-script。实跑时，Agent 还需要能看见游戏画面，并能通过已授权的工具操作。
+2. 让 Agent 读取 [工作流技能](skills/ok-game-workflow/SKILL.md)，告诉它你的流程、角色和限制。Agent 会从[模板](skills/ok-game-workflow/assets/task/)创建任务包，验证后交付运行入口。
+3. 以后把任务包的 `RUN.md` 路径和角色实例名交给 Agent 就能发起一轮运行，也可以让支持定时执行的宿主调用同一入口。[查看签到、任务进度和邮箱的草稿示例](https://github.com/Joker42S/ok-game-skills/tree/local/default/local/tasks/default)。
 
-[查看 default 示例](https://github.com/Joker42S/ok-game-skills/tree/local/default/local/tasks/default) · [查看 Agent 工作约定](AGENTS.md)
+## 为什么拆成任务包
+
+- **脚本报错后先确认结果。** 比如签到超时，Agent 会先看当天的签到状态，避免重复提交。签到结果仍不明时，可以跳过依赖签到的步骤，继续检查邮箱。
+- **消耗和审批按你的规则走。** 每段都要检查前置条件和剩余额度。遇到新活动或费用变化，Agent 会把需要你决定的事项写进报告。
+- **多个游戏可以分开维护。** 每个流程有自己的配置、段卡和运行记录。同一流程可以给不同角色各建一个实例。换一个 Agent 会话，提供入口和实例名就能继续，游戏改版后也可以只修受影响的步骤。
+
+[Agent 工作约定和完整操作说明](AGENTS.md)
