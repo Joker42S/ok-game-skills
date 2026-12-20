@@ -1,10 +1,10 @@
 # ok-game-skills
 
-三个通用 Skill 共用一个 Git 仓库。主线只发布通用能力，每个本地分支保留自己的任务、记忆和专属技能。推荐每个用户或独立环境一个 local/<别名>，同一环境的多个游戏和角色用子目录区分。不同用户需要隐私隔离时使用独立的私有远程仓库，分支本身没有访问控制。
+三个通用 Skill 共用一个 Git 仓库。主线只发布通用能力，每个本地分支保留自己的任务、记忆和专属技能。推荐每个用户或独立环境一个 local/<别名>，同一环境的多个游戏任务各用一个任务包，同一流程的多个角色用实例区分。不同用户需要隐私隔离时使用独立的私有远程仓库，分支本身没有访问控制。
 
 ## 快速开始
 
-完整私人压缩包解压后保留隐藏目录 .git，在仓库根目录执行以下命令。完整包已在 local/default。不要把含 .git 的整个目录分享给别人。若系统丢失执行权限，在 Git Bash 或 Unix shell 中执行 chmod +x .githooks/*。
+完整私人压缩包解压后保留隐藏目录 .git，在仓库根目录执行以下命令。完整包位于 local/default 分支，草稿示例入口为 local/tasks/default/RUN.md。不要把含 .git 的整个目录分享给别人。若系统丢失执行权限，在 Git Bash 或 Unix shell 中执行 chmod +x .githooks/*。
 
 ```sh
 git status -sb
@@ -22,13 +22,13 @@ git config push.default simple
 | skills/ok-game-evolution | 本轮结束后筛选有价值的经验 |
 | local/memory | 设备、游戏版本和用户经验，按范围分开 |
 | local/skills | 仅本环境适用的技能及个人偏好 |
-| local/games/<游戏>/<流程> | 从 workflow 的 assets/task 复制的独立任务包 |
+| local/tasks/<任务别名> | 独立任务包，包含入口、段卡、实例和运行记录 |
 
 ## 三种使用方式
 
-1. 初始化。向主 Agent 说明游戏、流程和授权，要求从模板建包到 local/games/<游戏>/daily。确认目标设备及实例，准备单段脚本并调试。版本化保存 RUN.md、task.yaml、segments、scripts 和空白实例示例。真实实例与密钥在本机另存。模板默认 draft。
-2. 运行。新的 Agent 只需任务包绝对路径和实例名。读取 RUN.md，逐段调用并独立核验。失败先诊断，能安全接管就继续，否则跳过受影响的步骤。只写 runs，报告后退出。不要边跑边改。
-3. 维护。主 Agent 按运行号读取 issues.md 和报告，必要时再看 journal.md。结束后最小修复和复测。可复用的经验才写入 local/memory 或 local/skills。无价值的内容不提交。提交前检查 git diff --cached，按具体路径暂存，避免整库添加。
+1. 初始化。向主 Agent 说明游戏、流程和授权，要求从模板建包到 local/tasks/<任务别名>，例如 local/tasks/game-a-daily 或 local/tasks/game-a-event。确认目标设备及实例，准备单段脚本并调试。版本化保存 RUN.md、task.yaml、segments、scripts 和空白实例示例。真实实例与密钥在本机另存。模板默认 draft。
+2. 运行。为每个任务配置各自的 RUN.md 绝对路径和实例名。default 只用于示范。读取 RUN.md，逐段调用并独立核验。失败先诊断，能安全接管就继续，否则跳过受影响的步骤。只写 runs，报告后退出。不要边跑边改。
+3. 维护。主 Agent 按运行号读取 issues.md 和报告，必要时再看 journal.md。结束后最小修复和复测。单个任务的维护资料保存在包内 maintenance/，可跨任务复用的经验才写入 local/memory 或 local/skills。无价值的内容不提交。提交前检查 git diff --cached，按具体路径暂存，避免整库添加。
 
 ## 单向更新
 
