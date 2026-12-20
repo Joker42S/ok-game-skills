@@ -69,3 +69,5 @@ git switch -c local/laptop main
 pre-commit 限制本地分支普通提交只改 local/。reference-transaction 检查 main 新增历史是否触碰 local/，含快进合并。pre-push 只放行 main 到 main。反向合并若被 Git 在最后更新引用时拒绝，先看 git status，仍在合并中用 git merge --abort，切勿直接清空工作区。遇到已被忽略的运行数据要单独备份。
 
 钩子是本机防误操作措施，可被禁用，普通克隆不会继承 hooksPath。不要依赖它识别复制到别处的敏感信息。远端应限制 main 的写入权限并审查变更。敏感资料不要提交到任何分支。本地备份另行保存在可信位置。
+
+如果反向快进被拦截，main 引用未移动，但 Git 可能已将 local/ 放进暂存区。此时没有 MERGE_HEAD，不能使用 merge --abort。先用 git diff --cached --name-status 和 git diff 检查，确认只涉及刚误合入的 local/ 且无其他改动后，执行 git restore --staged -- local/，把未跟踪的 local/ 移到仓库外的私人备份目录，再切回本地分支核对。不要把这些文件提交到主线。
