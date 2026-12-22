@@ -37,3 +37,7 @@ description: 用于通过 ok-script 初始化、运行或维护可迁移的本�
 ## 维护 · 主 Agent
 
 先读用户反馈、对应版本、该次 report.md 和 issues.md，必要时核对 journal.md。没有问题或有价值的新信息时到此结束。交接示例见 references/handoff.md。按 references/maintenance.md 做最小修改、验证、交付。不得重跑已完成的真实消费步骤来复现问题。
+
+## 首次理解就写下两份内容
+
+建包时先写 REQUEST.md，再按 references/contract.md 写 RUN.md 和每张段卡，首测前就要有可逐步照做的草稿。用户只需用自然语言修订目标。维护时同步检查受影响的段卡、脚本、预算和审批，保留未变的约束。验收时假定执行者没有聊天记录、看不到历史截图，也不会从源码推断用法。若还需猜按钮、命令、参数、次数或成功条件，补齐后再交接。
