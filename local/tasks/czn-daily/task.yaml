@@ -1,8 +1,8 @@
 schema: "1.0"
-revision: "0.3.0"
-status: draft
+revision: "0.4.0"
+status: ready
 game: 卡厄思梦境
-game_version: null
+game_version: "1.0.0.1387"
 routine: daily
 goal: 方舟城市日常、虚无训练，分别汇报日常与阿基亚农补给领取结果
 steps:

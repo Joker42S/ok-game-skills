@@ -1,5 +1,7 @@
 """One CZN observation or one verified navigation input per invocation."""
 import argparse
+from datetime import datetime
+import os
 import json
 import math
 from pathlib import Path
@@ -91,6 +93,30 @@ def game_window():
     if win32gui.IsIconic(hwnd) or not win32gui.IsWindowEnabled(hwnd):
         raise RuntimeError("Game minimized or blocked")
     return hwnd, win32process.GetWindowThreadProcessId(hwnd)[1]
+
+
+def integrity(pid):
+    import win32api
+    import win32security as security
+    from contextlib import closing
+
+    # PROCESS_QUERY_LIMITED_INFORMATION and TOKEN_QUERY only.
+    with closing(win32api.OpenProcess(0x1000, False, pid)) as process:
+        with closing(security.OpenProcessToken(process, 8)) as token:
+            sid, _ = security.GetTokenInformation(token, security.TokenIntegrityLevel)
+            return sid.GetSubAuthority(sid.GetSubAuthorityCount() - 1)
+
+
+def preflight():
+    import pywintypes
+    _, pid = game_window()
+    tool = integrity(os.getpid())
+    try:
+        game = integrity(pid)
+    except (OSError, pywintypes.error):
+        game = None
+    print(json.dumps({"tool_integrity": tool, "game_integrity": game,
+                      "lower": None if game is None else tool < game}))
 
 
 def launch():
@@ -187,9 +213,13 @@ def mask_profile(frame, screens):
         frame[:110, :310] = 0
 
 
-def interact(source, points):
+def interact(source, points, after=None):
     """Agent-selected click or drag, bound to one recent observation."""
     path = evidence_path(source)
+    if after:
+        target = evidence_path(after)
+        if target.parent != path.parent or target.exists() or target.with_suffix(".used").exists():
+            raise ValueError("Use an unused output in the same evidence directory")
     if len(points) not in (2, 4):
         raise ValueError("Use one point or a start and end point")
     previous = cv2.imread(str(path))
@@ -222,12 +252,19 @@ def interact(source, points):
     else:
         driver.swipe(*scaled, duration=520)
     print("Input sent. Verify the new screen independently.")
+    if after:
+        # Never repeat the input if capture or indexing fails.
+        time.sleep(.8)
+        observe(after, (hwnd, pid))
 
 
-def observe(output):
+def observe(output, expected=None):
     target = evidence_path(output)
     hwnd, pid = game_window()
+    if expected is not None and expected != (hwnd, pid):
+        raise RuntimeError("Input sent but target changed before observation")
     frame = capture(hwnd)
+    captured = datetime.now().astimezone().isoformat(timespec="milliseconds")
     if game_window() != (hwnd, pid):
         raise RuntimeError("Target changed during capture")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -238,13 +275,18 @@ def observe(output):
         raise RuntimeError("PNG encoding failed")
     with target.open("xb") as stream:
         stream.write(encoded)
-    print(json.dumps({"screens": screens, "path": str(target)}))
+    event = {"time": captured, "pid": os.getpid(), "screens": screens,
+             "path": "evidence/" + target.name}
+    with (target.parent.parent / "captures.jsonl").open("a", encoding="utf8") as log:
+        log.write(json.dumps(event) + "\n")
+    print(json.dumps({**event, "path": str(target)}))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True, dest="command")
     commands.add_parser("launch")
+    commands.add_parser("preflight")
     commands.add_parser("observe").add_argument("output")
     commands.add_parser("navigate").add_argument("action", choices=ACTIONS)
     setup = commands.add_parser("learn")
@@ -252,14 +294,17 @@ if __name__ == "__main__":
     setup.add_argument("source")
     action = commands.add_parser("interact")
     action.add_argument("source")
+    action.add_argument("--after", help="Capture one new frame after the input")
     action.add_argument("points", type=int, nargs="+")
     args = parser.parse_args()
     if args.command == "launch":
         launch()
+    elif args.command == "preflight":
+        preflight()
     elif args.command == "learn":
         learn(args.screen, args.source)
     elif args.command == "interact":
-        interact(args.source, args.points)
+        interact(args.source, args.points, args.after)
     elif args.command == "observe":
         observe(args.output)
     else:
